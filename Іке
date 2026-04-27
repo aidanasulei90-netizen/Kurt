@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ұлттық дәм — алтын қазына</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fcfaf2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .qurt {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f0f0f0 50%, #d9d9d9 100%);
+            border-radius: 50%;
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.1), inset -8px -8px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #5d5d5d;
+            border: 4px solid #fff;
+            position: relative;
+        }
+
+        .qurt:hover { transform: scale(1.1) rotate(5deg); }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(45, 42, 38, 0.85);
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            align-items: center; justify-content: center;
+        }
+
+        .modal-content {
+            background: white; padding: 40px; border-radius: 30px;
+            max-width: 650px; width: 90%; text-align: center;
+            border-top: 10px solid #fbbf24;
+        }
+
+        .btn-close {
+            margin-top: 30px; background: #fbbf24; color: #451a03;
+            padding: 12px 40px; border-radius: 15px; cursor: pointer; border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-extrabold text-amber-900 uppercase">Ұлттық дәм — алтын қазына</h1>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="qurt" onclick="showTask(1)">1-топ</div>
+        <div class="qurt" onclick="showTask(2)">2-топ</div>
+        <div class="qurt" onclick="showTask(3)">3-топ</div>
+        <div class="qurt" onclick="showTask(4)">4-топ</div>
+    </div>
+
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle" class="text-3xl font-bold text-amber-800 mb-6"></h2>
+            <div id="modalBody" class="text-xl text-gray-700 text-left"></div>
+            <button class="btn-close" onclick="closeModal()">Түсінікті</button>
+        </div>
+    </div>
+
+    <script>
+        const tasks = {
+            1: { title: "1-топ тапсырмасы", body: "Ертеде әжелеріміз құртты кептіру үшін қандай құралдарды (күбі, өре) пайдаланған? Пісу және сүзу процестерін түсіндіріңіз." },
+            2: { title: "2-топ тапсырмасы", body: "Құрттың кем дегенде 5 түрін атаңыз. Жас құрт пен ақ құрттың айырмашылығы неде?" },
+            3: { title: "3-топ тапсырмасы", body: "Құрттың құрамында қандай дәрумендер бар? Балаларға кәмпит орнына құрт берудің пайдасы неде?" },
+            4: { title: "4-топ тапсырмасы", body: "Женттің негізгі құрамын атаңыз. Заманауи жент дайындау технологиясы қандай?" }
+        };
+
+        function showTask(id) {
+            document.getElementById('modalTitle').innerText = tasks[id].title;
+            document.getElementById('modalBody').innerText = tasks[id].body;
+            document.getElementById('taskModal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('taskModal').style.display = 'none'; }
+    </script>
+</body>
+</html>
